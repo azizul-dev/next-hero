@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "title": "Learn React basics",
+    "description": "Understand components, props, and state",
+    "completed": false,
+    "priority": "high",
+    "dueDate": "2026-04-25"
+  },
+  {
+    "id": 2,
+    "title": "Build a Todo App",
+    "description": "Create CRUD functionality using Next.js",
+    "completed": false,
+    "priority": "medium",
+    "dueDate": "2026-04-28"
+  },
+  {
+    "id": 3,
+    "title": "Practice JavaScript",
+    "description": "Solve 5 problems on arrays and objects",
+    "completed": true,
+    "priority": "low",
+    "dueDate": "2026-04-18"
+  },
+  {
+    "id": 4,
+    "title": "Design UI in Figma",
+    "description": "Create a dashboard layout",
+    "completed": false,
+    "priority": "medium",
+    "dueDate": "2026-05-01"
+  },
+  {
+    "id": 5,
+    "title": "Read about APIs",
+    "description": "Learn REST API concepts and fetch usage",
+    "completed": false,
+    "priority": "high",
+    "dueDate": "2026-04-30"
+  }
+]
