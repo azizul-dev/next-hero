@@ -7,8 +7,8 @@ import React from 'react';
 const TasksCart = ({task}) => {
     const {title, description} = task;
     return (
-        <div className=' '>
-            <Card variant=' primary' className=" border-2 border-primary">
+        <div>
+            <Card>
                 {/* <CircleDollar aria-label="Dollar sign icon" className="text-primary size-6" role="img" /> */}
                 <Card.Header>
                     <Card.Title>{title}</Card.Title>
