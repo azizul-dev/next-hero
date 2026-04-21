@@ -1,5 +1,8 @@
+'use server'
+
 import { revalidatePath } from "next/cache";
 import { postTask } from "./tasks";
+import { redirect } from "next/navigation";
 
 export const createATask = async (formData) => {
     'use server'
@@ -24,7 +27,14 @@ export const createATask = async (formData) => {
 
 
 export const newTaskAction = async(formData) =>{
-    'use server'
+    
     const newTask = Object.fromEntries(formData.entries());
     console.log('Adding a task with name:', newTask);
+
+    const res = await postTask(newTask);
+    if(res.ok){
+        revalidatePath('/task');
+        redirect('/task');
+    }
+    return res;
 }

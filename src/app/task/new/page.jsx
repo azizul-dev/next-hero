@@ -1,7 +1,7 @@
-
+'use client';
 import { newTaskAction } from "@/lib/actions";
-import { ListBox, Select } from "@heroui/react";
-import { Button, Input, Label, Modal, Surface, TextField } from "@heroui/react";
+import { FieldError, Form, ListBox, Select } from "@heroui/react";
+import { Button, Input, Label, TextField } from "@heroui/react";
 
 
 const NewTask = () => {
@@ -9,10 +9,17 @@ const NewTask = () => {
         <div className=" w-1/2 mx-auto">
             <h2 className="text5xl">Add a New Task</h2>
             <div>
-                <form action={newTaskAction} className="flex flex-col gap-4">
-                    <TextField className="w-full" name="title" type="text">
+                <Form action={newTaskAction} className="flex flex-col gap-4">
+                    <TextField isRequired minLength={5}
+                    validate={(value) => {
+                        if(value.length < 5){
+                            return "Title must be at least 5 characters or longer";
+                        }
+                    }}
+                    className="w-full" name="title" type="text">
                         <Label>Title</Label>
                         <Input placeholder="Enter your Task Title" />
+                        <FieldError></FieldError>
                     </TextField>
                     <TextField className="w-full" name="description" type="text">
                         <Label>Task Description</Label>
@@ -77,7 +84,7 @@ const NewTask = () => {
                         </Button>
                         <Button slot="close" type="submit">Submit Task</Button>
                     
-                </form>
+                </Form>
             </div>
         </div>
     );
